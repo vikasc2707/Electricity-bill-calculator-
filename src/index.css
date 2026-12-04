@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* ---------------------------------------------------------------
+   Design tokens — "lab notebook": cream paper, ink, amber electricity
+   --------------------------------------------------------------- */
+@theme {
+  --color-paper: #f3eee3;
+  --color-paper-2: #fbf9f3;
+  --color-cream: #e9e1cf;
+
+  --color-line: #d9d0bd;
+  --color-line-strong: #b8ac93;
+
+  --color-ink: #1c2530;
+  --color-ink-2: #3b4754;
+  --color-ink-3: #5b6572;
+
+  --color-amber: #e2a23b;
+  --color-amber-soft: #f8ebcf;
+  --color-amber-deep: #8a5607;
+
+  --color-teal: #1f7a6d;
+  --color-teal-soft: #d5ebe4;
+  --color-teal-deep: #145a50;
+
+  --color-brick: #c6502f;
+  --color-brick-soft: #f5dcd2;
+  --color-brick-deep: #9a3c22;
+
+  --color-code: #1b232d;
+  --color-code-text: #e8e2d4;
+
+  --font-display: "Fraunces Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --shadow-card: 0 1px 2px rgb(28 37 48 / 0.05), 0 10px 30px -14px rgb(28 37 48 / 0.22);
+  --shadow-pop: 0 2px 4px rgb(28 37 48 / 0.08), 0 20px 44px -18px rgb(28 37 48 / 0.32);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(rgb(28 37 48 / 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(28 37 48 / 0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-amber-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-amber-deep);
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-ink-2);
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper-2);
+    padding: 10px 14px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-ink);
+    box-shadow: inset 0 1px 2px rgb(28 37 48 / 0.04);
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .field::placeholder {
+    color: rgb(91 101 114 / 0.7);
+  }
+
+  .field:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-amber);
+    box-shadow: 0 0 0 3px rgb(226 162 59 / 0.3);
+  }
+
+  .field.is-invalid,
+  .field.is-invalid:hover {
+    border-color: var(--color-brick);
+  }
+
+  .field.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgb(198 80 47 / 0.22);
+  }
+
+  .field-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Quick-pick chips */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-ink-2);
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease,
+      background-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  .chip:active {
+    transform: scale(0.96);
+  }
+
+  .chip-active,
+  .chip-active:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper-2);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Range slider */
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--color-amber) 0,
+      var(--color-amber) var(--p, 0%),
+      var(--color-cream) var(--p, 0%),
+      var(--color-cream) 100%
+    );
+    outline: none;
+  }
+
+  .slider:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 6px;
+  }
+
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    border: 3px solid var(--color-paper-2);
+    box-shadow: 0 1px 3px rgb(28 37 48 / 0.35);
+    cursor: grab;
+    transition: transform 0.15s ease;
+  }
+
+  .slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  .slider:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.15);
+  }
+
+  .slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    border: 3px solid var(--color-paper-2);
+    box-shadow: 0 1px 3px rgb(28 37 48 / 0.35);
+    cursor: grab;
+  }
+
+  .slider::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  /* Receipt with a torn bottom edge */
+  .receipt-wrap {
+    filter: drop-shadow(0 14px 16px rgb(28 37 48 / 0.16));
+  }
+
+  .receipt-edge {
+    height: 14px;
+    background: radial-gradient(circle at 9px 0, var(--color-paper-2) 8.5px, transparent 9px) repeat-x;
+    background-size: 18px 14px;
+  }
+
+  .barcode {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-ink) 0 2px,
+      transparent 2px 4px,
+      var(--color-ink) 4px 5px,
+      transparent 5px 8px,
+      var(--color-ink) 8px 11px,
+      transparent 11px 13px,
+      var(--color-ink) 13px 14px,
+      transparent 14px 17px
+    );
+    opacity: 0.8;
+  }
+
+  /* Taped-to-the-page illustration frame */
+  .tape-frame {
+    position: relative;
+    background: #fffdf8;
+    padding: 12px 12px 40px;
+    border-radius: 4px;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .tape {
+    position: absolute;
+    top: -11px;
+    width: 96px;
+    height: 26px;
+    background: rgb(226 162 59 / 0.55);
+    box-shadow: 0 1px 2px rgb(28 37 48 / 0.12);
+  }
+
+  .tape-left {
+    left: 28px;
+    transform: rotate(-6deg);
+  }
+
+  .tape-right {
+    right: 28px;
+    transform: rotate(5deg);
+  }
+
+}
+
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes flash-row {
+  from {
+    background-color: var(--color-amber-soft);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.anim-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+.anim-pop {
+  animation: pop-in 0.3s ease-out both;
+}
+
+.anim-flash {
+  animation: flash-row 0.7s ease-out both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-slide {
+  animation: slide-in 0.26s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
